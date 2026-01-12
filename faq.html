@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ & Profit Calculator | Finbunny</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-bar-left">
+          <div class="top-bar-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Indiranagar, Bengaluru</span>
+          </div>
+          <div class="top-bar-item">
+            <i class="far fa-clock"></i>
+            <span>Mon - Fri: 9:00 - 18:00</span>
+          </div>
+        </div>
+        <div class="top-bar-right">
+          <div class="top-bar-item">
+            <i class="fas fa-phone-alt"></i>
+            <span>+91 80456 78901</span>
+          </div>
+          <div class="top-bar-item">
+            <i class="far fa-envelope"></i>
+            <span>info@financity.com</span>
+          </div>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="index.html">
+              <img src="images/logo.svg" alt="Finbunny Logo" />
+            </a>
+          </div>
+
+          <div class="header-stats">
+            <div class="stat-item">
+              <div class="stat-number">#1</div>
+              <div class="stat-label">In Finland</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">25+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100%</div>
+              <div class="stat-label">Client Satisfaction</div>
+            </div>
+          </div>
+
+          <a href="Finbunny_Brochure.pdf" class="btn btn-primary" download
+            ><i class="fas fa-file-pdf" style="margin-right: 8px"></i>Download
+            Brochure</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <ul class="nav-menu">
+          <li>
+            <a href="index.html"><i class="fas fa-home"></i> HOME</a>
+          </li>
+          <li><a href="about-us.html">ABOUT</a></li>
+          <li><a href="projects.html">PROJECTS</a></li>
+          <li><a href="faq.html" class="active">F&Q</a></li>
+          <li><a href="contact-us.html">CONTACT</a></li>
+        </ul>
+        <button class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Page Title -->
+    <section
+      class="page-title"
+      style="
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.7)
+          ),
+          url('images/blog1.jpg');
+      "
+    >
+      <div class="container">
+        <div class="page-title-content">
+          <span class="page-subtitle">RESOURCES</span>
+          <h1 class="page-main-title">FAQ & Calculator</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section
+      class="calculator-section"
+      style="padding: 100px 0; background: var(--light-bg)"
+    >
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Profit Analysis</span>
+          <h2 class="section-title">Investment Profit Calculator</h2>
+          <p class="section-subtitle">
+            Estimate your returns based on investment amount and tenure.
+          </p>
+        </div>
+
+        <div class="calculator-container">
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-field">
+                <label for="inv-amt">Investment Amount (₹)</label>
+                <input
+                  type="number"
+                  id="inv-amt"
+                  value="100000"
+                  step="1000"
+                  oninput="calculateProfit()"
+                />
+              </div>
+              <div class="input-field">
+                <label for="inv-rate">Expected Annual Return (%)</label>
+                <input
+                  type="number"
+                  id="inv-rate"
+                  value="12"
+                  step="0.5"
+                  oninput="calculateProfit()"
+                />
+              </div>
+              <div class="input-field">
+                <label for="inv-tenure">Tenure (Years)</label>
+                <input
+                  type="number"
+                  id="inv-tenure"
+                  value="3"
+                  step="1"
+                  oninput="calculateProfit()"
+                />
+              </div>
+            </div>
+            <div class="calc-results">
+              <div class="result-item">
+                <span class="result-label">Principal Amount</span>
+                <span class="result-value" id="res-principal">₹100,000</span>
+              </div>
+              <div class="result-item">
+                <span class="result-label">Annual Profit</span>
+                <span class="result-value" id="res-annual">₹12,000</span>
+              </div>
+              <div class="result-item total-profit">
+                <span class="result-label">Total Estimated Profit</span>
+                <span class="result-value" id="res-total">₹36,000</span>
+              </div>
+              <div
+                class="result-item"
+                style="
+                  border-top: 1px solid var(--border-color);
+                  padding-top: 20px;
+                "
+              >
+                <span class="result-label">Total Maturity Value</span>
+                <span
+                  class="result-value"
+                  id="res-maturity"
+                  style="color: var(--primary-color)"
+                  >₹136,000</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" style="padding: 100px 0">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Common Questions</span>
+          <h2 class="section-title">General FAQ</h2>
+        </div>
+        <div class="faq-grid" style="margin-top: 50px">
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is Finbunny?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Finbunny is a Real Estate Investment platform that facilitates
+                small and mid-scale investors to micro invest in premier real
+                estate projects and earn upto 18% Returns per anum from these
+                Investments. Your Investment in the Project will be protected by
+                a property surety worth atleast 1.5 times your investment value.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is Base Investor Price?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Investors in real estate projects always acquire share in the
+                project at a deeply discounted rate i.e almost 40-50% discount
+                on market price. This price in most cases is the landing cost to
+                the Builder and is devoid of any Builder Profit and all other
+                expenses. This is known as Base Investor Price.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is the minimum investment to start with?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                You can start investing on our platform with a minimum
+                investment of 25 Lakh Rupees.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is the investment term?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                The term of every opportunity is different. Generally, our
+                investment term ranges from a minimum of 12 months to a maximum
+                of 36 months. You can find the exact term of the opportunity on
+                the listing page.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How does the repayment work?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Developers make scheduled payments according to the terms agreed
+                upon in the deal which would be mentioned in the opportunity
+                page. The profits payout is usually every 6-12 months and
+                changes from deal to deal. The initial investment is always
+                returned in full at the end of the term.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How does Finbunny curate Investment Opportunities?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                At Finbunny, we take extreme care in curating investment
+                opportunities to ensure that all our opportunities are of the
+                highest quality. Our team has a collective experience of over 15
+                years in Real Estate Investing providing us with a deep
+                understanding of the industry and its dynamics. We have
+                established stringent policies and procedures to thoroughly
+                scrutinize and review each investment opportunity before it is
+                listed on our platform. This rigorous evaluation process allows
+                us to maintain high standards and minimize risks. In fact, less
+                than 5% of all projects we evaluate pass our investment
+                scrutiny.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What are your Investment Principles?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We hate risks and follow a Low Risk Approach. We only Invest in
+                RERA Approved, Late Stage, Prime Gated Community Projects worth
+                100+ crores that give us atleast 1.5x entry point. We invest
+                only if the structural work of our share is complete.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is Fractionalizing Real Estate Investments?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Every Real Estate Project project, no matter what the size is,
+                be it 10 crores or even 100 crores, every project will have big
+                ticket Investors, who invest big amounts and help the Builder
+                fund the project. In return for these investments, the Builder
+                offers the Investors a property surety worth 1.7x to 2x of their
+                investment. This surety makes the entire investment fully secure
+                and risk free. But, such opportunities are accessible only to
+                big Investors/High Networth Individuals, who can invest 5 crores
+                or more. Finbunny is fractionalizing Real Estate Investments.
+                Instead of one big investor, we pool a group of investors and
+                form a Big investment.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>What is Fractional Ownership?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                A group of people owning a Large Property together where
+                everyone owns a Fraction of the property is Fractional
+                Ownership. The Group forms a company and property is registered
+                on the name of the company and every investor will own a Share
+                in the company.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Is Investing riskier than Buying a Flat?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Investing is ~2x safer than Buying. A real estate project in
+                general may have 2 to 3 investors, but will have 100’s of
+                Buyers. An Investor will always acquire Share / Surety in the
+                project at 40-50% discount. This acquisition price itself makes
+                Investing 2 times more safer than Buying. Moreover, your share
+                is legally registered. So you have all rights of a Buyer. So
+                investing is basically like Buying a Property, but a discounted
+                rate.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>How is the Investment process executed?</h3>
+              <i class="fas fa-plus"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Finbunny pools a group of Investors and forms a Big Investment.
+                We then incorporate a company (Limited Liability Partnership –
+                LLP). This LLP then invests in the real estate project. Our
+                Collateral is registered onto the LLP’s name and your share in
+                LLP is proportional to the amount you invest.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <img
+                src="images/logo.svg"
+                alt="Finbunny Logo"
+                class="footer-svg-logo"
+              />
+            </div>
+            <p class="footer-text">
+              Leading financial consulting firm providing expert solutions for
+              businesses and individuals worldwide.
+            </p>
+            <div class="footer-contact">
+              <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span
+                  >42, 2nd Floor, 5th Main Road,<br />Indiranagar, Bengaluru
+                  560038,<br />Karnataka, India</span
+                >
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>+91 80456 78901</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>info@financity.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Recent News</h4>
+            <div class="recent-posts">
+              <div class="recent-post">
+                <img src="images/blog1.jpg" alt="Blog Post" />
+                <div>
+                  <a href="#">Financial Market Trends for 2026</a>
+                  <span class="post-date">January 15, 2026</span>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="images/blog2.jpg" alt="Blog Post" />
+                <div>
+                  <a href="#">Smart Investment Strategies</a>
+                  <span class="post-date">January 12, 2026</span>
+                </div>
+              </div>
+              <div class="recent-post">
+                <img src="images/blog3.jpg" alt="Blog Post" />
+                <div>
+                  <a href="#">Tax Planning Tips</a>
+                  <span class="post-date">January 8, 2026</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Useful Links</h4>
+            <ul class="footer-links">
+              <li><a href="about-us.html">About Us</a></li>
+              <li><a href="projects.html">Portfolio</a></li>
+              <li><a href="faq.html">F&Q</a></li>
+              <li><a href="contact-us.html">Contact Us</a></li>
+              <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-use.html">Terms of Use</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>
+            &copy; 2026 Finbunny. All Rights Reserved. |
+            <a
+              href="https://foxlab.in/"
+              target="_blank"
+              style="color: inherit; text-decoration: none"
+              >FOX LAB</a
+            >
+          </p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function calculateProfit() {
+        const amt = parseFloat(document.getElementById("inv-amt").value) || 0;
+        const rate = parseFloat(document.getElementById("inv-rate").value) || 0;
+        const tenure =
+          parseFloat(document.getElementById("inv-tenure").value) || 0;
+
+        const annualProfit = amt * (rate / 100);
+        const totalProfit = annualProfit * tenure;
+        const maturity = amt + totalProfit;
+
+        document.getElementById("res-principal").innerText =
+          "₹" + amt.toLocaleString();
+        document.getElementById("res-annual").innerText =
+          "₹" + annualProfit.toLocaleString();
+        document.getElementById("res-total").innerText =
+          "₹" + totalProfit.toLocaleString();
+        document.getElementById("res-maturity").innerText =
+          "₹" + maturity.toLocaleString();
+      }
+
+      // Initialize calculation
+      window.onload = calculateProfit;
+
+      // Simple Toggle for FAQ
+      document.querySelectorAll(".faq-question").forEach((item) => {
+        item.addEventListener("click", () => {
+          const faqItem = item.parentElement;
+          faqItem.classList.toggle("active");
+        });
+      });
+    </script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
